@@ -1,6 +1,6 @@
 # Product Motion
 
-계속 개선 중인 한국어 Codex 스킬입니다.
+Codex와 Claude Code에서 쓰는 한국어 스킬입니다. 계속 개선 중입니다.
 
 제품의 어떤 순간을 보여줄지 함께 정하고, **움직이는 HTML 시안 3개**를 브라우저에서 직접 비교합니다. 마음에 드는 구도와 움직임을 섞거나, 이전 시안을 남겨 두고 새 방향으로 다시 만들 수 있습니다.
 
@@ -22,7 +22,16 @@ flowchart TD
 
 한 번에 1~3개씩 묻고 이미 정한 내용은 건너뜁니다. 시안만 요청하면 기존 페이지는 그대로 둡니다. 최종 선택을 맡기지 않았다면 사용자가 고를 때까지 기다립니다.
 
-## 설치
+## 설치와 실행
+
+두 도구 모두 같은 [스킬 지침](SKILL.md)을 사용합니다. 사용할 도구에 맞춰 설치하고 새 세션을 여세요.
+
+| 도구 | 호출 | 기본 설치 폴더 |
+| --- | --- | --- |
+| Codex | `$product-motion` | `~/.codex/skills/product-motion` |
+| Claude Code | `/product-motion` | `~/.claude/skills/product-motion` |
+
+### Codex
 
 Codex에서 아래와 같이 요청하세요. 이미 같은 이름의 스킬이 있다면 먼저 기존 내용을 확인하세요.
 
@@ -37,9 +46,24 @@ mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills"
 git clone https://github.com/deadpool-cant-die/product-motion.git "${CODEX_HOME:-$HOME/.codex}/skills/product-motion"
 ```
 
-설치 후 Codex를 다시 시작하세요. 이 저장소에는 [스킬 지침](SKILL.md)이 들어 있습니다. 실제 시안은 실행할 때 대상 프로젝트에 맞춰 생성합니다.
+### Claude Code
+
+터미널에서 개인 스킬 폴더에 설치합니다. Claude Code 터미널에서 실행하세요.
+
+```sh
+mkdir -p ~/.claude/skills
+git clone https://github.com/deadpool-cant-die/product-motion.git ~/.claude/skills/product-motion
+```
+
+Claude Code에서 작업할 프로젝트를 열고 다음처럼 입력하세요.
+
+```text
+/product-motion 여행객용 메뉴판 번역 앱의 첫 화면을 만들자. 우선 움직이는 HTML 시안만 보여줘.
+```
 
 ## 첫 요청 예시
+
+Codex에서는 아래처럼 요청합니다. Claude Code에서는 첫 단어만 `/product-motion`으로 바꾸세요.
 
 ```text
 $product-motion 여행객용 메뉴판 번역 앱의 첫 화면을 만들자.
@@ -59,4 +83,4 @@ $product-motion 여행객용 메뉴판 번역 앱의 첫 화면을 만들자.
 
 ## 삭제
 
-설치한 스킬 폴더만 Codex의 스킬 경로 밖으로 옮기고 Codex를 다시 시작하세요. 기본 경로는 `~/.codex/skills/product-motion`입니다. 직접 만든 시안은 프로젝트에 남습니다.
+위 표에서 사용하는 도구의 `product-motion` 폴더만 스킬 경로 밖으로 옮긴 뒤 새 세션을 여세요. 직접 만든 시안은 프로젝트에 남습니다.
