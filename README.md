@@ -36,14 +36,14 @@ flowchart TD
 Codex에서 아래와 같이 요청하세요. 이미 같은 이름의 스킬이 있다면 먼저 기존 내용을 확인하세요.
 
 ```text
-$skill-installer https://github.com/deadpool-cant-die/product-motion 의 루트에 있는 스킬을 product-motion 이름으로 설치해 줘.
+$skill-installer https://github.com/justn-hyeok/product-motion 의 루트에 있는 스킬을 product-motion 이름으로 설치해 줘.
 ```
 
 터미널에서 기본 설치 위치에 직접 설치해도 됩니다. 대상 폴더가 이미 있으면 중단합니다.
 
 ```sh
 mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills"
-git clone https://github.com/deadpool-cant-die/product-motion.git "${CODEX_HOME:-$HOME/.codex}/skills/product-motion"
+git clone https://github.com/justn-hyeok/product-motion.git "${CODEX_HOME:-$HOME/.codex}/skills/product-motion"
 ```
 
 ### Claude Code
@@ -52,7 +52,7 @@ git clone https://github.com/deadpool-cant-die/product-motion.git "${CODEX_HOME:
 
 ```sh
 mkdir -p ~/.claude/skills
-git clone https://github.com/deadpool-cant-die/product-motion.git ~/.claude/skills/product-motion
+git clone https://github.com/justn-hyeok/product-motion.git ~/.claude/skills/product-motion
 ```
 
 Claude Code에서 작업할 프로젝트를 열고 다음처럼 입력하세요.
